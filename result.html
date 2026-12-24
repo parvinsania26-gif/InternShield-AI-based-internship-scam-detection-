@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+
+<style>
+body {
+font-family: Arial;
+background: #f4f6f8;
+text-align: center;
+padding: 50px;
+}
+
+.container {
+background: white;
+padding: 40px;
+width: 500px;
+margin: auto;
+border-radius: 10px;
+box-shadow: 0px 0px 10px gray;
+}
+
+.meter {
+height: 20px;
+background: #ddd;
+border-radius: 10px;
+}
+
+.bar {
+height: 20px;
+border-radius: 10px;
+}
+
+.high { background: red; }
+.medium { background: orange; }
+.low { background: green; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Result</h2>
+
+<h3>{{ result }}</h3>
+
+<p>Risk Score: {{ score }}%</p>
+
+<div class="meter">
+<div class="bar 
+{% if score >= 70 %}high
+{% elif score >= 40 %}medium
+{% else %}low{% endif %}"
+style="width: {{score}}%">
+</div>
+</div>
+
+<p><b>Suggestion:</b> {{ suggestion }}</p>
+
+<br>
+<a href="/">Go Back</a>
+
+</div>
+</body>
+</html>
